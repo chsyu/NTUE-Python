@@ -1,6 +1,6 @@
 // post.js （ES Module + Top-Level Await + 美化網址 replaceState）
 const contentEl = document.getElementById('content');
-
+console.log({location});
 const path = location.pathname;
 const params = new URLSearchParams(location.search);
 const slug = params.get('slug');
