@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CWB 天氣卡片</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-stone-50 text-stone-900">
+  <header class="mx-auto max-w-5xl border-b border-stone-200 px-4 py-5">
+    <h1 class="text-xl font-semibold tracking-tight md:text-2xl">中央氣象署 · 縣市天氣預報</h1>
+    <p class="mt-1 text-sm text-stone-500">F-C0032-001 · 選擇縣市後查詢</p>
+  </header>
+
+  <main class="mx-auto grid max-w-5xl justify-items-center px-4 py-10">
+    <section
+      id="weather-card"
+      class="w-full max-w-md border border-stone-200 bg-white p-6"
+      aria-live="polite"
+    >
+      <label class="grid gap-1.5 text-sm text-stone-600">
+        縣市
+        <select
+          id="city-select"
+          class="border border-stone-300 bg-white px-3 py-2 text-stone-900"
+        >
+          <option value="臺北市">臺北市</option>
+          <option value="新北市">新北市</option>
+          <option value="基隆市">基隆市</option>
+          <option value="桃園市">桃園市</option>
+          <option value="新竹市">新竹市</option>
+          <option value="新竹縣">新竹縣</option>
+          <option value="苗栗縣">苗栗縣</option>
+          <option value="臺中市">臺中市</option>
+          <option value="彰化縣">彰化縣</option>
+          <option value="南投縣">南投縣</option>
+          <option value="雲林縣">雲林縣</option>
+          <option value="嘉義市">嘉義市</option>
+          <option value="嘉義縣">嘉義縣</option>
+          <option value="臺南市">臺南市</option>
+          <option value="高雄市">高雄市</option>
+          <option value="屏東縣">屏東縣</option>
+          <option value="宜蘭縣">宜蘭縣</option>
+          <option value="花蓮縣">花蓮縣</option>
+          <option value="臺東縣">臺東縣</option>
+          <option value="澎湖縣">澎湖縣</option>
+          <option value="金門縣">金門縣</option>
+          <option value="連江縣">連江縣</option>
+        </select>
+      </label>
+
+      <p id="status" class="mt-4 text-sm text-stone-500">載入中…</p>
+      <div id="content" class="mt-2 hidden"></div>
+
+      <button
+        id="refresh-btn"
+        type="button"
+        class="mt-6 w-full border border-stone-300 px-4 py-2.5 text-sm text-stone-700 transition hover:bg-stone-50 disabled:opacity-50"
+      >
+        查詢天氣
+      </button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
