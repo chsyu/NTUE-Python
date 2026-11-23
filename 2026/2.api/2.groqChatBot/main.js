@@ -56,13 +56,8 @@ const sendGroqChat = async (messages) => {
 };
 
 const setError = (message) => {
-  if (!message) {
-    errorEl.classList.add('hidden');
-    errorEl.textContent = '';
-    return;
-  }
-  errorEl.textContent = message;
-  errorEl.classList.remove('hidden');
+  errorEl.textContent = message || '';
+  errorEl.classList.toggle('hidden', !message);
 };
 
 const updateSendButton = () => {
@@ -70,36 +65,31 @@ const updateSendButton = () => {
   sendBtn.textContent = sending ? '…' : '送出';
 };
 
-const createBubble = ({ role, content }) => {
-  const isUser = role === 'user';
-  const wrap = document.createElement('div');
-  wrap.dataset.bubble = '1';
-  wrap.className = `mb-3 flex px-4 ${isUser ? 'justify-end' : 'justify-start'}`;
-
-  const bubble = document.createElement('div');
-  bubble.className = `max-w-[85%] rounded-2xl px-3 py-2 text-base whitespace-pre-wrap ${
-    isUser ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-900'
-  }`;
-  // 用 textContent 避免模型回覆中的 HTML 字元被當成標記執行
-  bubble.textContent = content;
-
-  wrap.appendChild(bubble);
-  return wrap;
-};
-
+// 介面示範用：直接拼 HTML，教學上較直覺（正式專案請改用 textContent）
 const renderMessages = () => {
-  messagesEl.querySelectorAll('[data-bubble]').forEach((el) => el.remove());
-
   if (rows.length === 0) {
     emptyEl.classList.remove('hidden');
+    messagesEl.querySelectorAll('[data-bubble]').forEach((el) => el.remove());
     return;
   }
 
   emptyEl.classList.add('hidden');
+  messagesEl.querySelectorAll('[data-bubble]').forEach((el) => el.remove());
 
-  for (const item of rows) {
-    messagesEl.appendChild(createBubble(item));
-  }
+  messagesEl.insertAdjacentHTML(
+    'beforeend',
+    rows
+      .map(({ role, content }) => {
+        const isUser = role === 'user';
+        return `
+          <div data-bubble="1" class="mb-3 flex px-4 ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] rounded-2xl px-3 py-2 text-base whitespace-pre-wrap ${
+              isUser ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-900'
+            }">${content}</div>
+          </div>`;
+      })
+      .join('')
+  );
 
   messagesEl.scrollTop = messagesEl.scrollHeight;
 };
@@ -138,11 +128,7 @@ const clearChat = () => {
   inputEl.focus();
 };
 
-inputEl.addEventListener('input', () => {
-  updateSendButton();
-  inputEl.style.height = 'auto';
-  inputEl.style.height = `${Math.min(inputEl.scrollHeight, 120)}px`;
-});
+inputEl.addEventListener('input', updateSendButton);
 
 inputEl.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {
