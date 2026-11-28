@@ -12,7 +12,7 @@ const setMessage = (text, tone = 'muted') => {
 const createCard = (post) => {
   const { author = '', title = '無標題', slug = '' } = post;
   const link = document.createElement('a');
-  link.href = `./post?slug=${encodeURIComponent(slug)}`;
+  link.href = `./post.html?slug=${encodeURIComponent(slug)}`;
   link.className =
     'block rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md';
 
